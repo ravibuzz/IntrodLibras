@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Avançado: História da Educação de Surdos e Libras</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --success: #16a34a;
+            --error: #dc2626;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e0e0e0;
+            height: 6px;
+            width: 100%;
+        }
+
+        .progress-bar {
+            background: var(--success);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 24px;
+            flex: 1;
+        }
+
+        .block-label {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            color: #334155;
+            text-align: justify;
+        }
+
+        /* Options */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+            font-weight: 500;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background-color: #dcfce7;
+        }
+
+        .option.incorrect {
+            border-color: var(--error);
+            background-color: #fee2e2;
+        }
+
+        .option-marker {
+            min-width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #64748b;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .option.selected .option-marker {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: white;
+        }
+
+        .option.correct .option-marker {
+            border-color: var(--success);
+            background: var(--success);
+            color: white;
+            border: none;
+        }
+
+        .option.incorrect .option-marker {
+            border-color: var(--error);
+            background: var(--error);
+            color: white;
+            border: none;
+        }
+
+        .disabled {
+            pointer-events: none;
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            margin-top: 24px;
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary);
+            display: none; /* Hidden initially */
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .feedback-section.success {
+            border-left-color: var(--success);
+            background: #f0fdf4;
+        }
+
+        .feedback-section.error {
+            border-left-color: var(--error);
+            background: #fef2f2;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-text {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .feedback-detail {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feedback-detail strong {
+            color: var(--primary-dark);
+        }
+
+        /* Footer / Navigation */
+        .footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-primary:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .score-display {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        /* Results Screen */
+        .results-screen {
+            text-align: center;
+            padding: 40px 24px;
+            display: none;
+        }
+
+        .final-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #475569;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+                height: 100vh;
+                max-width: 100%;
+            }
+            body {
+                padding: 0;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+            .footer {
+                flex-direction: column-reverse;
+                gap: 15px;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quiz-app">
+        <header>
+            <h1>Simulado História e Legislação</h1>
+            <p>Foco: Enare / Residência Médica</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="content" id="quiz-content">
+            <span class="block-label" id="block-label">Bloco 1</span>
+            
+            <div class="question-text" id="question-text">
+                Carregando pergunta...
+            </div>
+
+            <div class="options-grid" id="options-container">
+                <!-- Options injected here -->
+            </div>
+
+            <div class="feedback-section" id="feedback-section">
+                <div class="feedback-title" id="feedback-title"></div>
+                <div class="feedback-text" id="feedback-text"></div>
+                <div class="feedback-detail" id="feedback-detail"></div>
+            </div>
+        </div>
+
+        <div class="footer" id="footer">
+            <div class="score-display">Acertos: <span id="score-val">0</span></div>
+            <button class="btn btn-primary" id="action-btn">Confirmar Resposta</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen" id="results-screen">
+            <h2>Simulado Finalizado</h2>
+            <p>Confira seu desempenho:</p>
+            <div class="final-score" id="final-score-display">0%</div>
+            <p class="message" id="final-message">Bom trabalho!</p>
+            <button class="btn btn-primary" onclick="location.reload()">Reiniciar Simulado</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // BLOCO 1
+            {
+                block: "Bloco 1: Antiguidade à Idade Moderna",
+                question: "Um residente de psiquiatria está revisando a história das 'concepções de normalidade e patologia' ao longo da civilização ocidental. Ao estudar a inserção social de indivíduos com deficiências sensoriais na Antiguidade Clássica, ele se depara com registros sobre a surdez. Considerando o paradigma espartano e a filosofia vigente na época sobre a relação entre corpo e intelecto, assinale a alternativa que descreve corretamente a conduta social e a justificativa filosófica predominante em relação aos surdos nesse período.",
+                options: [
+                    "Havia uma ambiguidade moral; embora considerados incapazes de exercer cidadania plena, eram protegidos pelos templos religiosos sob a crença de que possuíam uma 'alma intacta', proibindo-se o infanticídio.",
+                    "A sociedade, influenciada pelo Cristianismo primitivo, adotava uma postura assistencialista, onde a caridade era vista como uma forma de purificação espiritual para quem cuidava dos 'menos afortunados', incluindo os surdos.",
+                    "Predominava uma visão eugênica e de culto ao corpo perfeito; a incapacidade de fala era interpretada como ausência de pensamento (logos), legitimando a eliminação física de malformados para garantir a sobrevivência apenas dos 'fortes' em tempos de guerra.",
+                    "Os surdos eram educados através de preceptores privados, geralmente filósofos, que utilizavam a datilologia rudimentar para integrá-los à ágora e aos debates políticos, visto que a razão independia da fala.",
+                    "A surdez era vista como uma bênção divina, um 'silêncio sagrado', o que conferia a esses indivíduos posições de destaque como oráculos, isentos das obrigações militares e civis comuns."
+                ],
+                correct: 2, // Index C
+                explanation: "<strong>Análise:</strong> Na Antiguidade (ex: Esparta), vigorava o culto ao corpo e a eliminação dos 'inaptos'. A filosofia aristotélica conectava fala à razão ('logos'). Se não há fala, não há pensamento.<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: Não havia proteção baseada em 'alma intacta' na antiguidade clássica para malformados.<br>• (B) Incorreta: A visão assistencialista/caridade é característica do Cristianismo (Idade Média), não da Antiguidade Clássica.<br>• (D) Incorreta: Surdos não eram educados nem integrados à ágora.<br>• (E) Incorreta: Não eram vistos como oráculos, mas como imperfeitos."
+            },
+            {
+                block: "Bloco 1: Antiguidade à Idade Moderna",
+                question: "Durante um congresso de Bioética, discute-se a transição dos cuidados de saúde da Antiguidade para a Idade Média e o impacto das crenças religiosas na prática médica. No que tange especificamente à população surda, observa-se uma mudança de paradigma com a ascensão do Cristianismo. Diferentemente da prática de extermínio anterior, a nova visão teológica introduziu uma complexidade ética na abordagem desses indivíduos. Assinale a alternativa que melhor sintetiza essa visão medieval e suas consequências práticas.",
+                options: [
+                    "O surdo passou a ser visto como um ser sem alma, devendo ser isolado em hospícios para não contaminar a fé dos ouvintes, mantendo-se a proibição de qualquer tentativa educativa.",
+                    "Estabeleceu-se o entendimento de que todo indivíduo possui alma e pertence a Deus, o que retirou dos homens o 'poder de decisão sobre a vida ou morte', gerando uma postura de proteção, piedade e assistencialismo, embora ainda sem foco educacional estruturado.",
+                    "A Igreja Católica, através dos monges beneditinos, imediatamente instituiu escolas públicas para surdos em toda a Europa, utilizando a língua de sinais como idioma litúrgico oficial.",
+                    "A visão medieval retomou os ideais espartanos, considerando a surdez um castigo divino por pecados dos antepassados, o que legitimava a recusa de qualquer auxílio médico ou alimentar (o 'juízo de Deus').",
+                    "Houve o reconhecimento pleno da capacidade cognitiva dos surdos, permitindo-lhes o acesso imediato ao sacerdócio e à leitura autônoma das escrituras sagradas sem a necessidade de mediadores."
+                ],
+                correct: 1, // Index B
+                explanation: "<strong>Análise:</strong> O Cristianismo trouxe a ambiguidade: o surdo tem alma (pertence a Deus), logo não deve ser morto (fim do extermínio espartano), mas é visto como alguém que precisa de cuidado, piedade e proteção, sem autonomia plena.<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: A Igreja reconhecia a alma, o erro era a falta de método educacional, não o isolamento por 'contágio'.<br>• (C) Incorreta: A educação estruturada só vem na Idade Moderna; na Idade Média não havia escolas públicas.<br>• (D) Incorreta: 'Juízo de Deus' era para provações, não a política padrão de fome para surdos.<br>• (E) Incorreta: O acesso ao sacerdócio era vedado e a leitura autônoma impossível sem alfabetização."
+            },
+            {
+                block: "Bloco 1: Antiguidade à Idade Moderna",
+                question: "Na Idade Moderna, a educação de surdos começou a ganhar contornos metodológicos mais definidos, afastando-se do puramente assistencialista. Pedro Ponce de Léon, um monge beneditino espanhol, é frequentemente citado como pioneiro nesse processo. Ao analisar a metodologia desenvolvida por ele para educar surdos da nobreza, identifica-se que o foco principal de sua abordagem pedagógica baseava-se na tríade:",
+                options: [
+                    "Leitura labial exclusiva, proibição da escrita e isolamento social.",
+                    "Sinais metódicos, gramática visual e rejeição da fala oral.",
+                    "Datilologia (soletração manual), escrita e oralização.",
+                    "Interpretação de textos sagrados, pintura e mímica teatral.",
+                    "Uso de tecnologias auditivas rudimentares, cirurgias experimentais e vocalização forçada."
+                ],
+                correct: 2, // Index C
+                explanation: "<strong>Análise:</strong> Pedro Ponce de Léon (Idade Moderna) ensinava filhos de nobres para garantir heranças. Seu método usava: Datilologia, Escrita e Oralização.<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: Ele usava a escrita e a datilologia.<br>• (B) Incorreta: 'Sinais Metódicos' é metodologia de L'Epée, posterior.<br>• (D e E) Incorretas: Invenções que não condizem com o registro histórico de Ponce de Léon."
+            },
+            {
+                block: "Bloco 1: Antiguidade à Idade Moderna",
+                question: "Charles Michel de L'Epée é uma figura central na história da educação dos surdos, frequentemente contrastado com seus contemporâneos oralistas. Sua atuação na França do século XVIII marcou uma ruptura fundamental no acesso à educação. Em um debate acadêmico sobre políticas públicas de inclusão, qual das seguintes ações de L'Epée seria citada como o marco inaugural da educação pública para esta população?",
+                options: [
+                    "A criação de um código gestual secreto restrito aos nobres de Paris, visando manter a herança de famílias aristocráticas.",
+                    "A fundação do Instituto de Surdos-Mudos de Paris e a defesa do acesso à educação pública gratuita, utilizando 'sinais metódicos' para ensinar a leitura e a escrita.",
+                    "A invenção do aparelho auditivo mecânico, que permitiu a reintegração dos surdos às escolas regulares de ouvintes.",
+                    "A proibição do uso de sinais em sala de aula, defendendo que a única via de salvação da alma seria através da confissão oralizada.",
+                    "A tradução da Bíblia para o Braille, permitindo a alfabetização conjunta de cegos e surdos na mesma instituição."
+                ],
+                correct: 1, // Index B
+                explanation: "<strong>Análise:</strong> L'Epée (o 'pai dos surdos') foi pioneiro ao levar a educação para a esfera pública (não apenas nobres privados) e ao reconhecer a língua de sinais dos surdos, adaptando-a para 'sinais metódicos' para ensinar o francês escrito.<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: L'Epée democratizou, não restringiu.<br>• (C) Incorreta: Foco em sinais e escrita, não em aparelhos mecânicos.<br>• (D) Incorreta: L'Epée defendia os sinais; quem proibia eram os oralistas."
+            },
+            {
+                block: "Bloco 1: Antiguidade à Idade Moderna",
+                question: "Analise o seguinte cenário histórico: Estamos na transição da Idade Média para a Idade Moderna. A sociedade começa a perceber que a ausência de fala não implica ausência de comunicação. Nesse contexto, inicia-se a educação de surdos, primariamente conduzida por preceptores, muitos advindos da Igreja. A estratégia pedagógica inicial, que precedeu as grandes escolas nacionais, caracterizava-se majoritariamente por:",
+                options: [
+                    "Uso exclusivo de telepatia e rituais místicos.",
+                    "Internação compulsória em asilos psiquiátricos.",
+                    "Ensino coletivo em grandes salas de aula, focando na matemática.",
+                    "Preceptoria individualizada, utilizando uma mescla de oralização e gestos, focada muitas vezes em herdeiros que precisavam garantir direitos legais.",
+                    "Adoção imediata da Língua de Sinais Francesa como língua franca em toda a Europa."
+                ],
+                correct: 3, // Index D
+                explanation: "<strong>Análise:</strong> Antes das grandes escolas, a educação era preceptorial (individual), feita por clérigos, focada na elite e usava uma mistura de gestos e tentativas de oralização.<br><br><strong>Por que não as outras?</strong><br>• As opções A, B, C e E descrevem cenários incorretos ou anacrônicos (como a adoção imediata da língua de sinais em toda Europa)."
+            },
+
+            // BLOCO 2
+            {
+                block: "Bloco 2: Século XIX e Congresso de Milão",
+                question: "A história da educação dos surdos nos Estados Unidos no século XIX tem uma forte conexão com a tradição francesa. Thomas Hopkins Gallaudet, após buscar métodos na Europa, retorna aos EUA e, em 1817, funda a primeira escola para alunos com surdez. Sobre a metodologia adotada nessa instituição seminal e sua evolução posterior (como a fundação da Universidade Gallaudet em 1864), é correto afirmar:",
+                options: [
+                    "Gallaudet rejeitou o método francês, criando o 'Oralismo Americano', que proibia qualquer uso das mãos.",
+                    "Foi utilizado o método alemão de oralização pura, trazido por influência de imigrantes germânicos.",
+                    "Adotou-se o francês sinalizado adaptado para o inglês, consolidando o uso de sinais como base da comunicação e instrução.",
+                    "A escola focava exclusivamente em treinamento vocacional manual (marcenaria), sem instrução letrada ou acadêmica.",
+                    "Gallaudet falhou em sua missão, e a escola foi fechada dois anos depois, sendo substituída por asilos."
+                ],
+                correct: 2, // Index C
+                explanation: "<strong>Análise:</strong> Gallaudet trouxe o método francês (após estudar com Laurent Clerc) para os EUA. O ensino era sinalizado (adaptado para o inglês).<br><br><strong>Por que não as outras?</strong><br>• (A e B) Incorretas: Ele não usou oralismo nem rejeitou o método francês.<br>• (D) Incorreta: A educação visava desenvolvimento intelectual pleno."
+            },
+            {
+                block: "Bloco 2: Século XIX e Congresso de Milão",
+                question: "O ano de 1880 representa um 'divisor de águas' traumático na história da comunidade surda mundial devido ao Congresso Internacional de Educadores Surdos, realizado em Milão. Em uma análise crítica sobre as decisões tomadas neste evento e suas repercussões na saúde pública e educação, destaca-se que:",
+                options: [
+                    "A votação foi democrática e paritária, contando com igual número de educadores surdos e ouvintes, decidindo-se pelo bilinguismo.",
+                    "Foi decretado que o método oral deveria ser a via exclusiva de ensino, vetando-se o uso de sinais, em uma votação onde os professores surdos foram impedidos de votar.",
+                    "O congresso decidiu pela oficialização mundial da Língua de Sinais Francesa, unificando a comunicação dos surdos globalmente.",
+                    "Houve um consenso sobre a ineficácia do oralismo, levando ao fechamento das escolas que proibiam o uso de gestos.",
+                    "O foco do congresso foi estritamente médico-cirúrgico, não abordando metodologias pedagógicas."
+                ],
+                correct: 1, // Index B
+                explanation: "<strong>Análise:</strong> O Congresso de Milão (1880) é o marco da proibição dos sinais. Professores surdos foram excluídos do voto. O objetivo era a 'oralização pura'.<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: Foi antidemocrática e enviesada.<br>• (C e D) Incorretas: Foi o oposto: proibição dos sinais e vitória do oralismo."
+            },
+            {
+                block: "Bloco 2: Século XIX e Congresso de Milão",
+                question: "Após o Congresso de Milão (1880), observou-se um fenômeno global nas décadas subsequentes (até meados de 1980) referente à qualidade da escolarização das pessoas surdas. Um epidemiologista social, ao analisar os indicadores educacionais desse período, notaria uma correlação entre a hegemonia do método oralista e:",
+                options: [
+                    "Um aumento exponencial no número de surdos ingressando em universidades, devido à melhoria na fala.",
+                    "Uma queda na qualidade da escolarização, pois o foco pedagógico deslocou-se do conteúdo curricular (disciplinas) para o treinamento exaustivo da fala e leitura labial.",
+                    "O florescimento da literatura surda e da poesia em sinais, impulsionado pela resistência cultural.",
+                    "A erradicação do analfabetismo entre surdos, visto que o método oral facilitava a escrita fonética.",
+                    "A criação de leis trabalhistas que garantiam cotas para surdos em cargos de oratória."
+                ],
+                correct: 1, // Index B
+                explanation: "<strong>Análise:</strong> A consequência direta de Milão foi que o tempo escolar era gasto tentando ensinar o surdo a falar ('falar para pensar'), negligenciando Geografia, História, Matemática, etc., gerando 'analfabetos funcionais' que falavam mal.<br><br><strong>Por que não as outras?</strong><br>• Todas as outras opções descrevem cenários positivos que não ocorreram sob o domínio do oralismo estrito."
+            },
+            {
+                block: "Bloco 2: Século XIX e Congresso de Milão",
+                question: "No final do século XIX e início do século XX, o método oral se fortaleceu não apenas por decisões políticas, mas também por fatores contextuais e técnicos. Assinale a alternativa que aponta corretamente um dos fatores que impulsionou a consolidação do oralismo nesse período, conforme a historiografia da educação especial.",
+                options: [
+                    "A descoberta genética da causa da surdez, que prometia a cura através da fala.",
+                    "Avanços tecnológicos e desenvolvimento de produtos/estratégias que visavam facilitar a oralização e o treinamento auditivo.",
+                    "A comprovação científica de que a língua de sinais atrofiava as cordas vocais.",
+                    "A pressão econômica das indústrias, que preferiam operários que não conversassem (nem por sinais) durante o trabalho.",
+                    "A influência direta da Igreja Protestante, que considerava os sinais uma forma de comunicação pagã."
+                ],
+                correct: 1, // Index B
+                explanation: "<strong>Análise:</strong> O texto base indica que avanços tecnológicos e produtos para facilitar a oralização fortaleceram a crença e a prática desse método no período contemporâneo ao congresso.<br><br><strong>Por que não as outras?</strong><br>• As outras opções são extrapolações não suportadas pelo contexto histórico da educação de surdos desse período específico."
+            },
+            {
+                block: "Bloco 2: Século XIX e Congresso de Milão",
+                question: "Comparando o cenário educacional pré-1880 (Era de Ouro, influenciada por L'Epée e Gallaudet) com o cenário pós-1880 (Pós-Milão), identifica-se uma inversão drástica de prioridades. Enquanto na primeira fase buscava-se o desenvolvimento intelectual pleno através de uma língua acessível, na segunda fase:",
+                options: [
+                    "O surdo passou a ser visto como um sujeito político, com direito ao voto garantido imediatamente em 1881.",
+                    "A Universidade Gallaudet foi fechada e transformada em um centro de implante coclear.",
+                    "Os professores surdos assumiram a liderança das escolas europeias para garantir a manutenção dos sinais.",
+                    "Prevaleceu a visão clínica/terapêutica sobre a pedagógica, onde 'normalizar' o surdo (fazê-lo falar) era mais importante do que instruí-lo.",
+                    "A Língua de Sinais Americana (ASL) foi adotada na Europa como forma de resistência ao oralismo alemão."
+                ],
+                correct: 3, // Index D
+                explanation: "<strong>Análise:</strong> Pós-1880, a visão clínica (surdez como doença a ser curada pela fala) suplantou a visão socioantropológica/pedagógica (surdo como sujeito de uma língua visual).<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: O voto e direitos civis plenos foram conquistas muito posteriores.<br>• (B) Incorreta: Gallaudet resistiu como reduto da língua de sinais (embora pressionada)."
+            },
+
+            // BLOCO 3
+            {
+                block: "Bloco 3: INES e Marcos Legais no Brasil",
+                question: "A história da educação dos surdos no Brasil possui um marco institucional fundamental no Segundo Reinado. Em 26 de setembro de 1857, foi fundada a primeira escola nacional para surdos (atual INES). A gênese dessa instituição está intrinsecamente ligada à política educacional de Dom Pedro II e à vinda de um educador estrangeiro. Assinale a alternativa que identifica corretamente esse educador e a influência metodológica trazida por ele.",
+                options: [
+                    "Alexander Graham Bell, que introduziu o método oralista puro e tecnologias de amplificação sonora.",
+                    "Thomas Gallaudet, que implementou a ASL (American Sign Language) no Rio de Janeiro.",
+                    "Ernest Huet, professor surdo francês, que trouxe a língua de sinais francesa, influenciando a base da LIBRAS.",
+                    "Pedro Ponce de Léon, que aplicou técnicas monásticas de silêncio e datilologia.",
+                    "Charles Michel de L'Epée, que veio pessoalmente ao Brasil fundar a escola e retornou à França em seguida."
+                ],
+                correct: 2, // Index C
+                explanation: "<strong>Análise:</strong> O INES foi fundado em 1857 com a vinda de Ernest Huet (francês surdo) a convite de D. Pedro II. Ele trouxe a Língua de Sinais Francesa, que se misturou aos sinais locais.<br><br><strong>Por que não as outras?</strong><br>• A, B, D e E citam figuras históricas erradas para o contexto brasileiro de 1857."
+            },
+            {
+                block: "Bloco 3: INES e Marcos Legais no Brasil",
+                question: "Sobre a formação e disseminação da Língua Brasileira de Sinais (Libras), é linguisticamente e historicamente correto afirmar que ela não surgiu espontaneamente do isolamento, mas sim de um processo de contato linguístico. A 'diáspora' da Libras pelo território nacional ocorreu principalmente porque:",
+                options: [
+                    "O governo imperial decretou o ensino obrigatório de Libras em todas as escolas públicas do país em 1860.",
+                    "Os alunos do Imperial Instituto, oriundos de diversas províncias, aprendiam a língua de sinais (de influência francesa) no Rio de Janeiro e a levavam para seus estados de origem ao regressarem.",
+                    "Missionários jesuítas catequizaram os indígenas utilizando sinais, que depois foram mesclados à língua francesa.",
+                    "A televisão e os meios de comunicação de massa do século XIX padronizaram os gestos regionais.",
+                    "Houve uma convenção nacional em São Paulo que criou artificialmente a gramática da Libras baseada no Português."
+                ],
+                correct: 1, // Index B
+                explanation: "<strong>Análise:</strong> O INES funcionava como um centro irradiador. Alunos de todo o Brasil iam para o Rio, aprendiam a língua (influência francesa + sinais caseiros) e voltavam, espalhando a Libras.<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: Não houve decreto de obrigatoriedade nacional no séc XIX.<br>• (C e D) são invenções."
+            },
+            {
+                block: "Bloco 3: INES e Marcos Legais no Brasil",
+                question: "Ao analisar a grade curricular e a missão institucional do Instituto Nacional de Educação de Surdos (INES) nas décadas iniciais do século XX, percebe-se uma adaptação às demandas sociais e econômicas da época para a população surda. Além da instrução literária básica, o Instituto focava fortemente em:",
+                options: [
+                    "Preparação para o ingresso na carreira militar.",
+                    "Ensino de línguas estrangeiras clássicas (Latim e Grego).",
+                    "Ensino profissionalizante, visando a inserção laboral manual.",
+                    "Formação de clérigos e líderes religiosos.",
+                    "Treinamento exclusivo em oratória para cargos políticos."
+                ],
+                correct: 2, // Index C
+                explanation: "<strong>Análise:</strong> No início do séc. XX, o INES oferecia instrução literária e <strong>ensino profissionalizante</strong> (oficinas de sapataria, encadernação, etc.) para garantir a sobrevivência dos alunos.<br><br><strong>Por que não as outras?</strong><br>• O foco não era elite intelectual (Latim/Grego) nem cargos políticos ou religiosos, mas sim ofícios manuais."
+            },
+            {
+                block: "Bloco 3: INES e Marcos Legais no Brasil",
+                question: "No que tange ao reconhecimento legal das línguas de sinais, existe um descompasso temporal significativo entre os Estados Unidos e o Brasil. Enquanto a ASL foi linguisticamente reconhecida na década de 1960, o processo no Brasil foi mais tardio. Sobre a oficialização da Libras, assinale a cronologia correta dos eventos legislativos e sociais.",
+                options: [
+                    "A Libras foi oficializada na Constituição de 1988, garantindo direitos imediatos.",
+                    "Os movimentos surgiram na década de 1980, o projeto de lei foi criado em 1993, mas a Lei Federal que reconhece a Libras como meio legal de comunicação só foi sancionada em 2002.",
+                    "A oficialização ocorreu em 1857, juntamente com a fundação do INES, por decreto de Dom Pedro II.",
+                    "O reconhecimento ocorreu em 2015, com a Lei Brasileira de Inclusão (Estatuto da Pessoa com Deficiência).",
+                    "A Libras ainda não é reconhecida oficialmente como língua, sendo considerada apenas um recurso de acessibilidade."
+                ],
+                correct: 1, // Index B
+                explanation: "<strong>Análise:</strong> A cronologia exata: Movimentos (anos 80) -> Projeto de Lei (1993) -> Aprovação da Lei 10.436 (2002).<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: A Constituição cita direitos, mas a oficialização da língua é 2002.<br>• (C) Incorreta: 1857 é a fundação do INES, não a lei da língua.<br>• (D) Incorreta: A LBI é de 2015, posterior à lei de Libras."
+            },
+            {
+                block: "Bloco 3: INES e Marcos Legais no Brasil",
+                question: "Um médico está atendendo um paciente surdo e, na ausência de um intérprete, tenta utilizar o alfabeto manual que aprendeu superficialmente. Sobre o alfabeto manual (datilologia) e seu papel dentro da estrutura da Libras, é correto afirmar que:",
+                options: [
+                    "Ele constitui a totalidade da língua de sinais; saber o alfabeto significa ser fluente em Libras.",
+                    "É um recurso universal, idêntico em todos os países do mundo, permitindo comunicação internacional.",
+                    "Faz parte da Libras, mas é utilizado restritamente para soletração de nomes próprios, endereços, palavras sem sinal específico ou termos técnicos desconhecidos.",
+                    "Foi banido da Libras contemporânea por ser uma herança do oralismo de Ponce de Léon.",
+                    "Deve ser utilizado para soletrar frases inteiras quando o ouvinte não sabe os sinais correspondentes aos verbos."
+                ],
+                correct: 2, // Index C
+                explanation: "<strong>Análise:</strong> O alfabeto manual (datilologia) é um recurso da Libras, mas não É a Libras. Serve para soletrar palavras que não têm sinal ou nomes próprios.<br><br><strong>Por que não as outras?</strong><br>• (A) Incorreta: Erro comum; soletrar não é sinalizar.<br>• (B) Incorreta: Cada país tem seu alfabeto manual.<br>• (E) Incorreta: Soletrar frases inteiras torna a comunicação inviável e não é a gramática da língua."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+        let hasAnswered = false;
+
+        const questionEl = document.getElementById('question-text');
+        const blockLabelEl = document.getElementById('block-label');
+        const optionsContainer = document.getElementById('options-container');
+        const actionBtn = document.getElementById('action-btn');
+        const feedbackSection = document.getElementById('feedback-section');
+        const scoreValEl = document.getElementById('score-val');
+        const progressBar = document.getElementById('progress-bar');
+        
+        // Results Elements
+        const quizContent = document.getElementById('quiz-content');
+        const footer = document.getElementById('footer');
+        const resultsScreen = document.getElementById('results-screen');
+        const finalScoreDisplay = document.getElementById('final-score-display');
+        const finalMessage = document.getElementById('final-message');
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        function loadQuestion() {
+            hasAnswered = false;
+            selectedOption = null;
+            const currentData = quizData[currentQuestion];
+            
+            blockLabelEl.textContent = currentData.block;
+            questionEl.textContent = currentData.question;
+            
+            // Clear options
+            optionsContainer.innerHTML = '';
+            
+            // Generate options
+            currentData.options.forEach((opt, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.onclick = () => selectOption(index);
+                
+                const marker = document.createElement('div');
+                marker.className = 'option-marker';
+                marker.textContent = letters[index];
+                
+                const textDiv = document.createElement('div');
+                textDiv.textContent = opt;
+                
+                optionDiv.appendChild(marker);
+                optionDiv.appendChild(textDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Reset UI states
+            feedbackSection.style.display = 'none';
+            feedbackSection.className = 'feedback-section';
+            actionBtn.textContent = 'Confirmar Resposta';
+            actionBtn.disabled = true;
+
+            // Update progress
+            const progress = (currentQuestion / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function selectOption(index) {
+            if (hasAnswered) return;
+            
+            selectedOption = index;
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            
+            actionBtn.disabled = false;
+        }
+
+        function handleAction() {
+            if (!hasAnswered) {
+                // User is submitting an answer
+                checkAnswer();
+            } else {
+                // User is clicking "Next"
+                nextQuestion();
+            }
+        }
+
+        function checkAnswer() {
+            hasAnswered = true;
+            const currentData = quizData[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            // Lock options
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const isCorrect = selectedOption === currentData.correct;
+            
+            // Highlight options
+            if (isCorrect) {
+                options[selectedOption].classList.add('correct');
+                score++;
+                scoreValEl.textContent = score;
+                
+                feedbackSection.classList.add('success');
+                document.getElementById('feedback-title').innerHTML = '✅ Correto!';
+            } else {
+                options[selectedOption].classList.add('incorrect');
+                options[currentData.correct].classList.add('correct');
+                
+                feedbackSection.classList.add('error');
+                document.getElementById('feedback-title').innerHTML = '❌ Incorreto';
+            }
+
+            // Show feedback
+            document.getElementById('feedback-text').textContent = isCorrect ? "Excelente! Você acertou o raciocínio." : "Não foi dessa vez. Veja a explicação detalhada:";
+            document.getElementById('feedback-detail').innerHTML = currentData.explanation;
+            feedbackSection.style.display = 'block';
+
+            // Change button text
+            actionBtn.textContent = currentQuestion === quizData.length - 1 ? 'Ver Resultado Final' : 'Próxima Questão';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizContent.style.display = 'none';
+            footer.style.display = 'none';
+            blockLabelEl.style.display = 'none';
+            progressBar.style.width = '100%';
+            
+            resultsScreen.style.display = 'block';
+            
+            const percentage = Math.round((score / quizData.length) * 100);
+            finalScoreDisplay.textContent = `${percentage}%`;
+            
+            if (percentage >= 80) {
+                finalMessage.textContent = "Excelente! Você domina o conteúdo.";
+            } else if (percentage >= 50) {
+                finalMessage.textContent = "Bom trabalho, mas ainda pode melhorar.";
+            } else {
+                finalMessage.textContent = "Recomendo revisar o material teórico.";
+            }
+        }
+
+        // Initialize
+        actionBtn.addEventListener('click', handleAction);
+        loadQuestion();
+
+    </script>
+</body>
+</html>
